@@ -42,6 +42,8 @@ export const metadata: Metadata = {
   },
 };
 
+import Preloader from "@/components/Preloader";
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -52,6 +54,7 @@ export default function RootLayout({
       <body
         className={`${inter.variable} ${geistMono.variable} ${playfair.variable} antialiased`}
       >
+        <Preloader />
         {children}
       </body>
     </html>

@@ -16,20 +16,29 @@ const specialElite = Special_Elite({
 export default function SkillsAndProjects() {
   return (
     <section id="skills" className="w-full bg-[#ffffff] py-8 md:py-16">
-      <div className="max-w-6xl mx-auto px-4">
+      <div className="max-w-7xl mx-auto px-4">
         {/* Main 2-column Layout container */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-4 lg:gap-8">
           {/* ========================================= */}
           {/* LEFT COLUMN — SKILLS                      */}
           {/* ========================================= */}
           <div className="flex flex-col">
-            {/* Skills Header */}
-            <h2
-              className={`text-4xl md:text-5xl font-black text-black uppercase leading-none pb-2 ${playfair.className}`}
-            >
-              SKILLS
-            </h2>
-            <div className="border-b-[1px] border-black w-full mb-1"></div>
+            <div className="flex items-center mb-1 pr-4">
+              <h2
+                className={`text-4xl md:text-5xl font-black text-black uppercase leading-none bg-white pr-4 relative z-10 ${playfair.className}`}
+              >
+                SKILLS
+              </h2>
+              <div 
+                className="flex-1 h-[20px] md:h-[25px]" 
+                style={{
+                  background: "radial-gradient(circle, #000 1.5px, transparent 1.5px)",
+                  backgroundSize: "6px 6px",
+                  maskImage: "linear-gradient(to right, transparent 0%, black 100%)",
+                  WebkitMaskImage: "linear-gradient(to right, transparent 0%, black 100%)"
+                }}
+              ></div>
+            </div>
             <div className="border-b-[4px] border-black w-full mb-2"></div>
 
             {/* Sub-Headline */}
@@ -41,31 +50,33 @@ export default function SkillsAndProjects() {
             <div className="border-b-[4px] border-black w-full mb-4"></div>
 
             {/* Inner Content Grid */}
-            <div className="flex flex-row relative min-h-[400px]">
+            <div className="flex flex-row relative min-h-[400px] border-[3px] border-black p-2">
               {/* Left Side: 2 lists */}
               <div className="w-[50%] md:w-[55%] flex flex-row pr-2 lg:pr-4 pt-2">
                 <ul
                   className={`flex-1 list-none space-y-3 text-xs md:text-sm font-bold text-black ${specialElite.className}`}
                 >
                   <li>• React / Next.js</li>
-                  <li>• Angular</li>
-                  <li>• Vue.js</li>
+                  <li>• Laravel / PHP</li>
                   <li>• Node.js / NestJS</li>
-                  <li>• PHP / Laravel</li>
-                  <li>• Symfony</li>
+                  <li>• Angular (14-21)</li>
                   <li>• Flutter</li>
+                  <li>• Vue.js</li>
+                  <li>• Symfony</li>
+                  <li>• More...</li>
                 </ul>
                 <div className="border-l-[1px] border-black mx-2 lg:mx-4 shrink-0"></div>
                 <ul
                   className={`flex-1 list-none space-y-3 text-xs md:text-sm font-bold text-black ${specialElite.className}`}
                 >
-                  <li>• TypeScript</li>
-                  <li>• MySQL</li>
+                  <li>• AWS / GCP / Azure</li>
+                  <li>• MySQL / PostgreSQL</li>
                   <li>• MongoDB</li>
-                  <li>• AWS</li>
-                  <li>• Azure</li>
                   <li>• Docker</li>
-                  <li>• ...and more</li>
+                  <li>• Ollama / OpenRouter</li>
+                  <li>• OCR / LLM Integration</li>
+                  <li>• Firebase / Strapi</li>
+                  <li>• More...</li>
                 </ul>
               </div>
 
@@ -110,16 +121,25 @@ export default function SkillsAndProjects() {
           {/* RIGHT COLUMN — PROJECTS                   */}
           {/* ========================================= */}
           <div className="flex flex-col">
-            {/* Projects Header */}
-            <h2
-              className={`text-4xl md:text-5xl font-black text-black uppercase leading-none pb-2 ${playfair.className}`}
-            >
-              PROJECTS
-            </h2>
-            <div className="border-b-[1px] border-black w-full mb-1"></div>
+            <div className="flex items-center mb-1 pr-4">
+              <h2
+                className={`text-4xl md:text-5xl font-black text-black uppercase leading-none bg-white pr-4 relative z-10 ${playfair.className}`}
+              >
+                PROJECTS
+              </h2>
+              <div 
+                className="flex-1 h-[20px] md:h-[25px]" 
+                style={{
+                  background: "radial-gradient(circle, #000 1.5px, transparent 1.5px)",
+                  backgroundSize: "6px 6px",
+                  maskImage: "linear-gradient(to right, transparent 0%, black 100%)",
+                  WebkitMaskImage: "linear-gradient(to right, transparent 0%, black 100%)"
+                }}
+              ></div>
+            </div>
             <div className="border-b-[4px] border-black w-full mb-4"></div>
 
-            <div className="flex flex-col h-full border-[3px] border-black rounded-[2px] bg-white">
+            <div className="flex flex-col h-full border-[3px] border-black rounded-[2px] bg-white relative">
               {/* Article 1 */}
               <article className="p-4 md:p-5 lg:p-6 border-b-[2px] border-black relative">
                 <h3
@@ -157,12 +177,6 @@ export default function SkillsAndProjects() {
                   <br />
                   STUDENTS REJOICE
                 </h3>
-                <p
-                  className={`text-sm md:text-[13px] lg:text-sm leading-relaxed text-black font-bold mt-2 ${specialElite.className}`}
-                >
-                  Adaptive learning platform using AI to personalize curriculum
-                  for students worldwide.
-                </p>
               </article>
 
               {/* Article 3 */}
@@ -182,15 +196,23 @@ export default function SkillsAndProjects() {
                 </div>
 
                 {/* Right side Manga aspect */}
-                <div className="w-[100px] md:w-[120px] lg:w-[140px] border-[3px] border-black bg-white relative overflow-hidden self-stretch shrink-0 rounded-[2px]">
+                <div className="w-[100px] md:w-[150px] lg:w-[150px] aspect-[3/4] bg-white relative overflow-hidden shrink-0 rounded-[2px]">
                   <Image
-                    src="/image/bug.png" // Fallback generic or we could just use a placeholder
+                    src="/image/bug.png"
                     alt="Engineer"
                     fill
-                    className="object-cover object-top filter grayscale"
+                    className="object-contain object-top grayscale !left-[22px]"
                   />
                 </div>
               </article>
+
+              <div className="absolute -bottom-6 left-6 z-30">
+                <button
+                  className={`${playfair.className} bg-white border-[4px] border-black px-6 py-2 font-black uppercase shadow-[5px_5px_0px_black] rotate-[-2deg] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none transition`}
+                >
+                  EXPLORE THE BUILDS
+                </button>
+              </div>
             </div>
           </div>
         </div>

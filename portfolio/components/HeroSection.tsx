@@ -43,7 +43,7 @@ export default function HeroSection() {
         </div>
 
         {/* ================= RIGHT COLUMN ================= */}
-        <div className="w-full md:flex-1 p-6 md:p-10 flex flex-col justify-center relative bg-white">
+        <div className="w-full md:flex-1 p-6 md:p-10 flex flex-col justify-center relative bg-white border-[4px] border-black">
           <h2
             className={`text-5xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-black uppercase leading-[0.85] tracking-tighter ${playfair.className}`}
           >
