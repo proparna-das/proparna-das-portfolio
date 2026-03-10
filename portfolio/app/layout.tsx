@@ -43,6 +43,7 @@ export const metadata: Metadata = {
 };
 
 import Preloader from "@/components/Preloader";
+import Footer from "@/components/Footer";
 
 export default function RootLayout({
   children,
@@ -52,10 +53,13 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${inter.variable} ${geistMono.variable} ${playfair.variable} antialiased`}
+        className={`${inter.variable} ${geistMono.variable} ${playfair.variable} antialiased flex flex-col min-h-screen`}
       >
         <Preloader />
-        {children}
+        <div className="flex-grow">
+          {children}
+        </div>
+        <Footer />
       </body>
     </html>
   );
