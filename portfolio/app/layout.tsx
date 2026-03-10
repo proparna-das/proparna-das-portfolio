@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Geist_Mono } from "next/font/google";
+import { Inter, Geist_Mono, Playfair_Display } from "next/font/google";
 import "./globals.css";
 
 const inter = Inter({
@@ -12,9 +12,34 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const playfair = Playfair_Display({
+  variable: "--font-playfair",
+  subsets: ["latin"],
+});
+
 export const metadata: Metadata = {
-  title: "Creative Developer | Modern Portfolio",
-  description: "A modern, realistic, and futuristic Web Developer Portfolio",
+  title: "The Proparna Times | Proparna Das — Full Stack Engineer",
+  description:
+    "The Proparna Times — Official portfolio of Proparna Das. Full Stack Engineer & CTO with 8+ years building AI-integrated web systems across React, Next.js, Node.js, Laravel, Flutter and AWS.",
+  keywords:
+    "Proparna Das, Full Stack Engineer, React, Next.js, Node.js, Laravel, Flutter, AWS, CTO, AI Integration, Web Developer India",
+  authors: [{ name: "Proparna Das" }],
+  creator: "Proparna Das",
+  openGraph: {
+    title: "The Proparna Times | Proparna Das",
+    description:
+      "Full Stack Engineer & CTO — Building AI-Integrated Web Systems",
+    url: "https://proparnadas.vercel.app",
+    siteName: "The Proparna Times",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "The Proparna Times | Proparna Das",
+    description:
+      "Full Stack Engineer & CTO — Building AI-Integrated Web Systems",
+    creator: "@iamproparnadas",
+  },
 };
 
 export default function RootLayout({
@@ -24,7 +49,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${inter.variable} ${geistMono.variable} antialiased`}>
+      <body
+        className={`${inter.variable} ${geistMono.variable} ${playfair.variable} antialiased`}
+      >
         {children}
       </body>
     </html>

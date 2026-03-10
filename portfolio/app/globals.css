@@ -7,6 +7,7 @@
   --color-primary: #e60000;
   --color-primary-hover: #cc0000;
   --font-sans: var(--font-inter);
+  --font-serif: var(--font-playfair);
   --font-mono: var(--font-geist-mono);
 }
 
