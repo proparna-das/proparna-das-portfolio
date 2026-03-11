@@ -1,5 +1,6 @@
 "use client";
 
+import { useRef } from "react";
 import Image from "next/image";
 import { Playfair_Display, Special_Elite } from "next/font/google";
 
@@ -14,6 +15,8 @@ const specialElite = Special_Elite({
 });
 
 export default function HeroSection() {
+  const videoRef = useRef<HTMLVideoElement>(null);
+
   return (
     <section
       className="w-full min-h-[20vh] pt-8 pb-16 px-4 md:px-8 flex flex-col items-center justify-center font-sans overflow-hidden"
@@ -32,13 +35,30 @@ export default function HeroSection() {
       `}</style>
 
       {/* Main Manga Panel Container */}
-      <div className="w-full max-w-7xl mx-auto bg-white flex flex-col md:flex-row items-stretch relative z-10">
+      <div
+        className="group w-full max-w-7xl mx-auto bg-white flex flex-col md:flex-row items-stretch relative z-10 cursor-default"
+        onMouseEnter={() => videoRef.current?.play()}
+        onMouseLeave={() => {
+          if (videoRef.current) {
+            videoRef.current.pause();
+            videoRef.current.currentTime = 0;
+          }
+        }}
+      >
         {/* ================= LEFT COLUMN ================= */}
-        <div className="w-full md:flex-1 flex items-center justify-center bg-white">
+        <div className="relative w-full md:flex-1 flex items-center justify-center bg-white">
           <img
             src="/manga-hero.png"
             alt="Proparna Manga Illustration"
-            className="w-full h-full object-contain border-[4px] border-black"
+            className="w-full h-full object-contain border-[4px] border-black transition-opacity duration-300 group-hover:opacity-0"
+          />
+          <video
+            ref={videoRef}
+            src="/videos/banner.mp4"
+            muted
+            loop
+            playsInline
+            className="absolute inset-0 w-full h-full object-cover border-[4px] border-black opacity-0 transition-opacity duration-300 group-hover:opacity-100"
           />
         </div>
 

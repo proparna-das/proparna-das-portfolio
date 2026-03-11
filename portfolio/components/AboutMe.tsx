@@ -1,25 +1,24 @@
-import { Playfair_Display, Special_Elite } from "next/font/google";
-
-const playfair = Playfair_Display({
-  subsets: ["latin"],
-  weight: ["400", "700", "900"],
-});
-
-const specialElite = Special_Elite({
-  subsets: ["latin"],
-  weight: ["400"],
-});
-
+import { playfair, specialElite } from "@/lib/fonts";
+import Image from "next/image";
+import { Github, Linkedin, Twitter, Youtube, MonitorDot } from "lucide-react";
 export default function AboutMe() {
   return (
     <section id="about-me" className="w-full bg-white py-8 md:py-16">
-      <div className="max-w-5xl mx-auto px-4">
-        <div className="border-[3px] border-black bg-white">
+      <div className="max-w-7xl mx-auto px-4">
+        <div className=" bg-white">
           {/* ===== 1. HERO PANEL ===== */}
-          <div className="relative w-full aspect-[4/3] md:aspect-[16/9] bg-gray-300 border-b-[3px] border-black overflow-hidden"></div>
+          <div className="relative w-full aspect-[4/3] md:aspect-[16/9] bg-gray-300 border-[3px] border-black overflow-hidden">
+            <Image
+              src="/image/about-me.png"
+              alt="About Me Hero"
+              fill
+              className="object-cover"
+              priority
+            />
+          </div>
 
           {/* ===== 2. STAT SHEET ===== */}
-          <div className="w-full border-b-[3px] border-black">
+          <div className="w-[90%] mx-auto border-b-[3px] border-black mt-20 border-[3px] border-black">
             <div className="grid grid-cols-1 md:grid-cols-2">
               {/* Left Column */}
               <div className="md:border-r-[3px] md:border-black">
@@ -93,35 +92,38 @@ export default function AboutMe() {
           </div>
 
           {/* ===== 3. THREE MANGA PANELS ===== */}
-          <div className="w-full border-b-[3px] border-black">
-            <div className="grid grid-cols-3">
-              {["THE BUILDER", "THE ARCHITECT", "THE SHIPPER"].map(
-                (title, idx) => (
-                  <div
-                    key={idx}
-                    className={`relative aspect-square bg-gray-200 ${
-                      idx < 2 ? "border-r-[3px] border-black" : ""
-                    }`}
-                  >
-                    {/* Title Badge — overlaps top edge */}
-                    <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 z-20 bg-white border-[2px] border-black px-2 md:px-4 py-[1px] md:py-[3px] whitespace-nowrap">
-                      <h3
-                        className={`text-[9px] sm:text-xs md:text-base lg:text-lg font-black italic uppercase ${playfair.className}`}
-                      >
-                        {title}
-                      </h3>
-                    </div>
-                    {/* Placeholder */}
-                    <div className="w-full h-full flex items-center justify-center">
-                      <span
-                        className={`text-[8px] md:text-xs text-gray-400 uppercase tracking-widest ${specialElite.className}`}
-                      >
-                        PANEL {idx + 1}
-                      </span>
-                    </div>
+          <div className="w-full border-b-[3px] border-black mt-20">
+            <div className="grid grid-cols-3 border-[3px] border-black">
+              {[
+                { title: "THE BUILDER", src: "/image/builder.png" },
+                { title: "THE ARCHITECT", src: "/image/architect.png" },
+                { title: "THE SHIPPER", src: "/image/shipper.png" },
+              ].map((panel, idx) => (
+                <div
+                  key={idx}
+                  className={`relative aspect-square bg-gray-200 ${
+                    idx < 2 ? "border-r-[3px] border-black" : ""
+                  }`}
+                >
+                  {/* Title Badge — overlaps top edge */}
+                  <div className="absolute top-0 left-1/2 -translate-x-1/2 translate-y-1/2 z-20 bg-white border-[2px] border-black px-2 md:px-18 py-[1px] md:py-[10px] whitespace-nowrap">
+                    <h3
+                      className={`text-[9px] sm:text-xs md:text-base lg:text-lg font-black italic uppercase ${playfair.className}`}
+                    >
+                      {panel.title}
+                    </h3>
                   </div>
-                ),
-              )}
+                  {/* Image */}
+                  <div className="w-full h-full relative">
+                    <Image
+                      src={panel.src}
+                      alt={panel.title}
+                      fill
+                      className="object-cover grayscale"
+                    />
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
 
@@ -134,37 +136,35 @@ export default function AboutMe() {
             </h2>
 
             <div className="flex flex-row flex-wrap justify-center gap-3 md:gap-5 lg:gap-6">
-              {["GitHub", "LinkedIn", "Twitter/X", "YouTube", "Dev.to"].map(
-                (platform, i) => (
+              {[
+                { name: "GitHub", icon: Github },
+                { name: "LinkedIn", icon: Linkedin },
+                { name: "Twitter/X", icon: Twitter },
+                { name: "YouTube", icon: Youtube },
+                { name: "Dev.to", icon: MonitorDot },
+              ].map((platform, i) => {
+                const Icon = platform.icon;
+                return (
                   <div
-                    key={platform}
-                    className={`bg-white border-[2px] border-black flex flex-col items-center w-[70px] sm:w-[90px] md:w-[120px] lg:w-[130px] aspect-[3/4] cursor-pointer hover:-translate-y-1 transition-transform ${
+                    key={platform.name}
+                    className={`relative flex items-center justify-center w-[100px] sm:w-[130px] md:w-[160px] lg:w-[180px] aspect-[3/4] cursor-pointer transition-all duration-500 ease-out hover:scale-[1.4] hover:rotate-[720deg] z-10 hover:z-50 ${
                       i % 2 === 0 ? "-rotate-[3deg]" : "rotate-[3deg]"
                     }`}
                   >
-                    <div className="w-full h-full border-[1px] border-black m-[2px] flex flex-col items-center py-1 md:py-2">
-                      <h4
-                        className={`text-[8px] sm:text-[10px] md:text-sm font-black uppercase ${playfair.className}`}
-                      >
-                        WANTED
-                      </h4>
-                      {/* Icon placeholder */}
-                      <div className="flex-1 flex items-center justify-center w-[60%] my-1 md:my-2">
-                        <div className="w-full aspect-square border-[2px] border-black bg-gray-100 flex items-center justify-center">
-                          <span className="text-[7px] md:text-[10px] text-gray-400">
-                            ICON
-                          </span>
-                        </div>
+                    <div className="absolute inset-0 w-full h-full">
+                      <Image
+                        src="/image/poster.png"
+                        alt={`${platform.name} poster`}
+                        fill
+                        className="object-contain grayscale"
+                      />
+                      <div className="absolute inset-0 flex items-center justify-center pb-2 md:pb-4">
+                        <Icon size={40} strokeWidth={2.5} className="text-black" />
                       </div>
-                      <p
-                        className={`text-[7px] sm:text-[9px] md:text-xs font-bold text-center leading-tight ${specialElite.className}`}
-                      >
-                        {platform}
-                      </p>
                     </div>
                   </div>
-                ),
-              )}
+                );
+              })}
             </div>
           </div>
         </div>

@@ -44,6 +44,7 @@ export const metadata: Metadata = {
 
 import Preloader from "@/components/Preloader";
 import Footer from "@/components/Footer";
+import { Suspense } from "react";
 
 export default function RootLayout({
   children,
@@ -55,11 +56,12 @@ export default function RootLayout({
       <body
         className={`${inter.variable} ${geistMono.variable} ${playfair.variable} antialiased flex flex-col min-h-screen`}
       >
-        <Preloader />
-        <div className="flex-grow">
-          {children}
-        </div>
+        {/* <Suspense fallback={null}> */}
+        {children}
+        {/* <Preloader /> */}
+        <div className="flex-grow"></div>
         <Footer />
+        {/* </Suspense> */}
       </body>
     </html>
   );
