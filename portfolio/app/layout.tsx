@@ -38,7 +38,6 @@ export const metadata: Metadata = {
     title: "The Proparna Times | Proparna Das",
     description:
       "Full Stack Engineer & CTO — Building AI-Integrated Web Systems",
-    creator: "@iamproparnadas",
   },
 };
 

@@ -1,7 +1,7 @@
 "use client";
 
 import { Playfair_Display, Special_Elite } from "next/font/google";
-import { Github, Linkedin, Twitter, Mail, Phone } from "lucide-react";
+import { Github, Linkedin, Mail, Phone } from "lucide-react";
 
 const playfair = Playfair_Display({
   subsets: ["latin"],
@@ -22,11 +22,6 @@ export default function Footer() {
       name: "LinkedIn",
       url: "https://linkedin.com/in/proparnadas",
       icon: Linkedin,
-    },
-    {
-      name: "Twitter/X",
-      url: "https://twitter.com/iamproparnadas",
-      icon: Twitter,
     },
   ];
 
