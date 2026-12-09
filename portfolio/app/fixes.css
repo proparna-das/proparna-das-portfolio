@@ -1,0 +1,4 @@
+.personal-contact.personal-contact .site-wrap:after{top:0;bottom:auto;right:2%;width:min(460px,38vw);height:390px;z-index:1}
+.personal-contact .contact-bottom{position:relative;z-index:2}
+.personal-site .personal-footer{width:100%;max-width:none;padding-left:3%;padding-right:3%}
+@media(max-width:760px){.personal-contact.personal-contact .site-wrap:after{top:auto;bottom:auto;right:auto;width:260px;height:240px;margin:25px auto 0}.personal-contact .contact-bottom{position:relative}.personal-site .personal-footer{padding-left:15px;padding-right:15px}}

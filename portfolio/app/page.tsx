@@ -1,19 +1,16 @@
-import Masthead from "@/components/Masthead";
-import HeroSection from "@/components/HeroSection";
-import About from "@/components/About";
-import SkillsAndProjects from "@/components/SkillsAndProjects";
-import Experience from "@/components/Experience";
-import Contact from "@/components/Contact";
+
+const projects = [["01", "AI travel planning platform", "An AI travel companion for people who want a plan, not another pile of tabs."], ["02", "AI collaboration platform", "Two digital twins, one conversation, and a lot of thinking about useful AI."], ["03", "AI teaching", "A friendly learning platform built to make complicated ideas less intimidating."], ["04", "3D viewer", "A small, satisfying product viewer for seeing an object from every angle."]];
+const chapters = [["2018 →", "started shipping", "Laravel, React, PHP, WordPress. Real clients, real deadlines, real lessons."], ["2023 →", "got serious about systems", "Architecture, teams, mobile products and the joy of deleting unnecessary complexity."], ["2025 →", "found AI interesting", "Not because it is shiny. Because the right interface can make powerful tools feel human."], ["today →", "still curious", "Looking for difficult, thoughtful problems and people who care about making them better."]];
 
 export default function Home() {
-  return (
-    <main className="flex flex-col min-h-screen bg-[#ffffffff]">
-      <Masthead />
-      <HeroSection />
-      <About />
-      <SkillsAndProjects />
-      <Experience />
-      <Contact />
-    </main>
-  );
+  return <main id="top" className="personal-site"><style>{`.portrait-card > img{width:100%;height:100%;display:block;object-fit:contain}.personal-contact .site-wrap{position:relative}.personal-contact .site-wrap:after{content:"";position:absolute;right:3%;bottom:45px;width:min(300px,28vw);height:300px;background:url('/image/hello-avatar.png') center bottom/contain no-repeat;pointer-events:none}@media(max-width:760px){.personal-contact .site-wrap:after{position:relative;display:block;right:auto;bottom:auto;width:240px;height:240px;margin:30px auto 0}}`}</style>
+    <header className="site-wrap site-top"><a className="logo" href="#top">proparna<span>•</span>das</a><nav><a href="#about">about</a><a href="#work">work</a><a href="#life">now</a><a href="#contact">say hi</a></nav></header>
+    <section className="site-wrap personal-hero"><div><div className="mono">hello, I’m Proparna — engineer, builder, curious human</div><h1>I make<br/>the web<br/><span>feel</span> <i>better.</i></h1><p>Full-stack engineer and CTO building useful things with React, Laravel, Flutter, AWS and a growing amount of AI.</p><div className="hero-note">currently turning messy ideas into working products ↗</div></div><div className="portrait-card"><img src="/image/proparna-illustration.png" alt="Illustrated portrait of Proparna Das" /></div></section>
+    <div className="personal-marquee"><div><span>build / learn / repeat <i>✳</i></span><span>build / learn / repeat <i>✳</i></span><span>build / learn / repeat <i>✳</i></span><span>build / learn / repeat <i>✳</i></span></div></div>
+    <section className="site-wrap personal-about" id="about"><h2>a little<br/><span>context.</span></h2><div className="about-copy">I like the part where a vague thought becomes a real button someone can press.<small>Eight years of production work across web apps, mobile products, cloud systems and AI integrations. I care about the details, the people using the thing, and whether the thing actually ships.</small></div></section>
+    <section className="personal-work" id="work"><div className="site-wrap"><div className="section-head"><h2>things I’ve<br/><span>made.</span></h2><p>Not every project. Just the ones with a good story, a hard problem, or both.</p></div><div className="project-list">{projects.map(([num,title,copy]) => <article className="project-row" key={num}><div className="project-num">{num}</div><div><h3>{title}</h3><p>{copy}</p></div><a href="#contact">explore ↗</a></article>)}</div></div></section>
+    <section className="site-wrap personal-life" id="life"><div className="mono">the bits between releases</div><div className="life-grid">{chapters.map(([year,title,copy], index) => <article className={`life-card life-${index}`} key={year}><strong>{year}</strong><h3>{title}</h3><p>{copy}</p></article>)}</div></section>
+    <section className="personal-contact" id="contact"><div className="site-wrap"><div className="mono">have a good problem?</div><h2>say<br/><span>hello.</span></h2><div className="contact-bottom"><p>Tell me what you’re building, what’s stuck, or what you’re curious about. I’m always up for a thoughtful conversation.</p><a href="mailto:proparna.das@concepteurit.com">proparna.das@concepteurit.com</a></div></div></section>
+    <footer className="site-wrap personal-footer"><span>© {new Date().getFullYear()} Proparna Das</span><a href="#top">back to top ↑</a></footer>
+  </main>;
 }

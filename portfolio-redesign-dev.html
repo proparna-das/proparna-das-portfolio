@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proparna Das — Full Stack Engineer & CTO</title>
+<meta name="description" content="Full Stack Engineer & CTO — building AI-integrated web systems.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@200;400;700;900&family=Inter:wght@400;500&family=Space+Mono&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#ffffff; --text:#0b1220; --accent:#1f5eff; --accent-soft:#7aa7ff; --grey:#808080;
+    --border:rgba(18,18,18,.5); --radius:1rem; --ease:cubic-bezier(.4,0,.2,1);
+    --title:"Urbanist","Segoe UI Variable Display","Segoe UI",sans-serif;
+    --body:"Inter","Segoe UI",system-ui,sans-serif;
+    --mono:"Space Mono","Cascadia Code",Consolas,monospace;
+    --mx:50vw; --my:50vh;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html.lenis,html.lenis body{height:auto}
+  .lenis.lenis-smooth{scroll-behavior:auto!important}
+  body{background:var(--bg);color:var(--text);font-family:var(--body);line-height:1.5;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+  body.loading{overflow:hidden}
+  a{color:inherit;text-decoration:none}
+  ul{list-style:none}
+  ::selection{background:var(--accent);color:#fff}
+  .mono{font-family:var(--mono);font-size:.78rem;letter-spacing:.12em;text-transform:uppercase}
+  .wrap{padding-inline:clamp(18px,4vw,56px)}
+
+  /* ---------- PRELOADER ---------- */
+  .pre{position:fixed;inset:0;z-index:200;background:var(--text);color:#fff;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(18px,4vw,56px)}
+  .pre .top,.pre .bot{display:flex;justify-content:space-between}
+  .pre .count{font-family:var(--title);font-weight:200;font-size:clamp(6rem,26vw,24rem);line-height:.8;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+  .pre .count small{font-size:.28em;color:var(--accent-soft);font-weight:400}
+  .pre .bar{height:1px;background:#ffffff33;position:relative;margin-top:22px}
+  .pre .bar i{position:absolute;inset:0;background:var(--accent-soft);transform-origin:left;transform:scaleX(0)}
+  html.nojs .pre,html.seen .pre{display:none}
+
+  /* ---------- BACKGROUND DOTS ---------- */
+  .dots,.dots-hot{position:fixed;inset:0;z-index:0;pointer-events:none;background-size:26px 26px}
+  .dots{background-image:radial-gradient(rgba(18,18,18,.22) 1.2px,transparent 1.4px)}
+  .dots-hot{background-image:radial-gradient(var(--accent) 2px,transparent 2.3px);
+    -webkit-mask-image:radial-gradient(220px circle at var(--mx) var(--my),#000,transparent 70%);mask-image:radial-gradient(220px circle at var(--mx) var(--my),#000,transparent 70%)}
+  main,footer,header.nav{position:relative;z-index:1}
+
+  /* ---------- CURSOR ---------- */
+  .cur{position:fixed;left:0;top:0;z-index:150;pointer-events:none;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--accent);display:grid;place-items:center;color:#fff;font-family:var(--mono);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;transition:width .35s var(--ease),height .35s var(--ease),margin .35s var(--ease)}
+  .cur span{opacity:0;transition:opacity .2s}
+  .cur.big{width:92px;height:92px;margin:-46px 0 0 -46px}
+  .cur.big span{opacity:1}
+  .cur.sm{width:44px;height:44px;margin:-22px 0 0 -22px;background:#1f5eff44;mix-blend-mode:multiply}
+  @media(hover:none){.cur{display:none}}
+
+  /* ---------- NAV ---------- */
+  header.nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:22px clamp(18px,4vw,56px);color:#fff;mix-blend-mode:difference}
+  .logo{font-family:var(--title);font-weight:900;font-size:1.35rem;letter-spacing:-.02em}
+  .logo b{font-weight:200}
+  .menu{display:flex;gap:clamp(16px,3vw,42px);align-items:center}
+  .menu a{font-family:var(--mono);font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;position:relative}
+  .menu a::after{content:"";position:absolute;left:0;bottom:-4px;height:1px;width:100%;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .4s var(--ease)}
+  .menu a:hover::after{transform:scaleX(1);transform-origin:left}
+  @media(max-width:700px){.menu a:not(.hire){display:none}}
+
+  /* ---------- HERO ---------- */
+  .hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden;padding-top:90px}
+  .blob{position:absolute;left:0;top:0;width:46vmax;height:46vmax;margin:-23vmax 0 0 -23vmax;border-radius:50%;background:radial-gradient(circle at 40% 40%,#7aa7ff99,#1f5eff33 45%,transparent 70%);filter:blur(30px);pointer-events:none;will-change:transform}
+  .word{display:block;font-family:var(--title);text-transform:lowercase;line-height:.8;letter-spacing:-.05em;overflow:hidden;padding-bottom:.08em}
+  .word.a{font-weight:900;font-size:clamp(5rem,23vw,26rem)}
+  .word.b{font-weight:200;font-size:clamp(5rem,23vw,26rem);padding-left:clamp(0px,14vw,260px);color:var(--accent)}
+  .word span{display:inline-block;will-change:transform}
+  .hero-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-top:clamp(30px,5vw,70px);flex-wrap:wrap}
+  .hero-foot .tag{font-family:var(--title);font-weight:700;font-size:clamp(1.1rem,2vw,1.6rem);display:flex;align-items:center;gap:12px}
+  .hero-foot .tag i{width:10px;height:10px;border-radius:50%;background:var(--accent);animation:pulse 1.8s infinite}
+  @keyframes pulse{50%{transform:scale(1.8);opacity:.4}}
+  .hero-foot p{max-width:30em;color:var(--grey);font-size:1.02rem}
+  .roll{font-family:var(--mono);font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--grey);display:flex;gap:10px;align-items:center}
+  .roll i{display:block;width:1px;height:46px;background:var(--text);transform-origin:top;animation:drip 1.8s var(--ease) infinite}
+  @keyframes drip{0%{transform:scaleY(0)}60%{transform:scaleY(1);transform-origin:top}61%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+  /* ---------- MARQUEE ---------- */
+  .marq{background:var(--text);color:#fff;overflow:hidden;white-space:nowrap;padding:clamp(14px,2vw,26px) 0}
+  .marq div{display:inline-flex;animation:mq 28s linear infinite}
+  .marq span{font-family:var(--title);font-weight:200;font-size:clamp(2rem,6vw,5.5rem);letter-spacing:-.03em;text-transform:lowercase;padding-right:.5em}
+  .marq span em{font-style:normal;font-weight:900;color:var(--accent-soft)}
+  @keyframes mq{to{transform:translateX(-50%)}}
+
+  /* ---------- STATEMENT ---------- */
+  .statement{padding-block:clamp(90px,16vw,240px)}
+  .statement .mono{color:var(--accent);margin-bottom:28px;display:block}
+  .statement h2{font-family:var(--title);font-weight:700;font-size:clamp(2.2rem,6.4vw,6rem);line-height:1;letter-spacing:-.035em;max-width:16em}
+  .statement h2 .w{opacity:.14;display:inline-block;margin-right:.22em}
+  html.nojs .statement h2 .w{opacity:1}
+  .statement .small{max-width:32em;margin-top:42px;color:var(--grey);font-size:1.1rem}
+
+
+  /* ---------- tech icons ---------- */
+  .li-ic{width:1.05em;height:1.05em;margin-right:.55em;vertical-align:-.15em;display:inline-block;object-fit:contain;transition:transform .3s var(--ease)}
+  .sk li:hover .li-ic{transform:scale(1.2) rotate(-6deg)}
+  .li-glyph{font-family:var(--mono);font-size:.7em;color:var(--accent);width:auto;vertical-align:.05em}
+
+  /* ---------- WORKS (stacked sticky cards) ---------- */
+  .works-head{display:flex;justify-content:space-between;align-items:flex-end;padding-bottom:36px;border-bottom:1px solid var(--border)}
+  .works-head h2{font-family:var(--title);font-weight:900;font-size:clamp(3rem,10vw,9rem);letter-spacing:-.05em;line-height:.85;text-transform:lowercase}
+  .works-head h2 b{font-weight:200;color:var(--accent)}
+  .stack{padding-block:40px 20vh}
+  .work{position:sticky;top:11vh;height:78vh;min-height:520px;border-radius:calc(var(--radius)*1.6);border:1px solid var(--border);overflow:hidden;display:grid;grid-template-columns:.9fr 1.3fr;margin-bottom:6vh;background:var(--c1);color:var(--ct,#fff);transform-origin:50% 0;will-change:transform}
+  .work .info{padding:clamp(22px,3.4vw,52px);display:flex;flex-direction:column;justify-content:space-between;position:relative;z-index:2}
+  .work .n{font-family:var(--mono);font-size:.78rem;letter-spacing:.14em;opacity:.7}
+  .work h3{font-family:var(--title);font-weight:900;font-size:clamp(2.6rem,6.4vw,6.2rem);line-height:.86;letter-spacing:-.05em;text-transform:lowercase}
+  .work h3 b{font-weight:200;display:block}
+  .work p{max-width:26em;opacity:.85;margin-top:18px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+  .chips span{font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;padding:6px 12px;border:1px solid currentColor;border-radius:99px;opacity:.85}
+  .work .go{position:absolute;top:clamp(22px,3.4vw,52px);right:clamp(22px,3.4vw,52px);z-index:3;width:56px;height:56px;border-radius:50%;border:1px solid currentColor;display:grid;place-items:center;font-size:1.4rem;transition:.4s var(--ease)}
+  .work:hover .go{background:#fff;color:var(--text);transform:rotate(45deg)}
+  .stage{position:relative;background:var(--c2);overflow:hidden}
+  .stage::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 70% 30%,#ffffff40,transparent 55%)}
+  .ghost{position:absolute;right:-4%;bottom:-18%;font-family:var(--title);font-weight:900;font-size:34vw;line-height:1;letter-spacing:-.08em;color:#ffffff12;user-select:none;pointer-events:none}
+  /* css devices */
+  .laptop{position:absolute;left:8%;top:14%;width:78%;aspect-ratio:16/10;border-radius:14px;background:#0b0b0e;border:6px solid #1c1c22;box-shadow:0 40px 80px #0006;overflow:hidden;transform:rotate(-3deg);transition:transform .8s var(--ease)}
+  .work:hover .laptop{transform:rotate(-1deg) translateY(-8px)}
+  .screen{position:absolute;inset:0;padding:5%;display:grid;grid-template-rows:auto 1fr auto;gap:5%;background:linear-gradient(135deg,var(--s1),var(--s2))}
+  .screen .bar{display:flex;gap:6px}.screen .bar i{width:7px;height:7px;border-radius:50%;background:#fff6}
+  .screen .big-t{font-family:var(--title);font-weight:900;font-size:clamp(1rem,3vw,2.8rem);line-height:.9;letter-spacing:-.04em;color:#fff;align-self:center}
+  .screen .rows{display:grid;grid-template-columns:repeat(3,1fr);gap:6%}
+  .screen .rows i{height:clamp(26px,5vw,70px);border-radius:8px;background:#ffffff26;border:1px solid #ffffff33}
+  .phone{position:absolute;right:7%;bottom:-6%;width:24%;aspect-ratio:9/18.5;border-radius:22px;background:#0b0b0e;border:5px solid #1c1c22;box-shadow:0 30px 60px #0007;overflow:hidden;transform:rotate(5deg);transition:transform .8s var(--ease)}
+  .work:hover .phone{transform:rotate(2deg) translateY(-14px)}
+  .phone .screen{grid-template-rows:auto 1fr;padding:12% 10%}
+  .phone .screen .big-t{font-size:clamp(.7rem,1.4vw,1.4rem)}
+  @media(max-width:900px){.work{grid-template-columns:1fr;grid-template-rows:auto 1fr;height:auto;min-height:0;position:relative;top:auto}.stage{min-height:300px}}
+
+  /* ---------- QUESTIONS ---------- */
+  .qs{padding-block:clamp(80px,13vw,200px)}
+  .qs .mono{color:var(--accent)}
+  .qs h2{font-family:var(--title);font-weight:200;font-size:clamp(2rem,5vw,4.6rem);letter-spacing:-.04em;line-height:1;margin:18px 0 56px;max-width:14em}
+  .qs h2 b{font-weight:900}
+  .q{border-top:1px solid var(--border);padding:clamp(20px,3vw,36px) 0;display:grid;grid-template-columns:90px 1fr auto;align-items:center;gap:20px;position:relative;overflow:hidden;transition:padding .5s var(--ease)}
+  .q:last-child{border-bottom:1px solid var(--border)}
+  .q::before{content:"";position:absolute;inset:0;background:var(--text);transform:translateY(101%);transition:transform .55s var(--ease);z-index:-1}
+  .q>*{transition:color .4s var(--ease),transform .5s var(--ease)}
+  .q:hover::before{transform:none}
+  .q:hover{color:#fff;padding-inline:22px}
+  .q h3{font-family:var(--title);font-weight:700;font-size:clamp(1.3rem,3vw,2.8rem);letter-spacing:-.03em;line-height:1.05}
+  .q .mono{color:var(--grey)}
+  .q:hover .mono,.q:hover .ar{color:var(--accent-soft)}
+  .q .ar{font-size:1.8rem}
+  @media(max-width:600px){.q{grid-template-columns:44px 1fr}.q .ar{display:none}}
+
+  /* ---------- SKILLS (horizontal pin) ---------- */
+  .skills{height:100vh;display:flex;flex-direction:column;overflow:hidden;position:relative;background:var(--bg);border-block:1px solid var(--border)}
+  .skills-title{text-align:center;padding-top:clamp(70px,9vh,110px)}
+  .skills-title h2{font-family:var(--title);font-weight:900;font-size:clamp(2.6rem,8vw,7rem);letter-spacing:-.05em;line-height:.9;text-transform:lowercase}
+  .skills-title h2 b{font-weight:200;color:var(--accent)}
+  .viewport{flex:1;display:flex;align-items:center}
+  .track{display:flex;gap:clamp(40px,7vw,120px);width:max-content;padding:0 12vw 0 12vw;will-change:transform}
+  .sk{position:relative;display:flex;gap:28px;align-items:flex-end;width:min(80vw,860px)}
+  .sk .media{flex:0 0 clamp(220px,28vw,380px);aspect-ratio:3/3.5;border:1px solid var(--border);border-radius:var(--radius);position:relative;overflow:hidden;background:var(--bg-m,#eef2fa);display:grid;place-items:center}
+  .sk .head{position:absolute;top:-1.5rem;left:-5%;z-index:2}
+  .sk .head .mono{color:var(--grey);display:block;margin-bottom:8px}
+  .sk .head h3{font-family:var(--title);font-weight:900;font-size:clamp(2rem,5.6vw,4.4rem);letter-spacing:-.05em;line-height:.9;text-transform:lowercase;mix-blend-mode:difference;color:#fff}
+  .sk ul{font-family:var(--title);font-size:clamp(1rem,1.5vw,1.35rem);line-height:1.25;text-transform:lowercase;color:var(--grey)}
+  .sk li{padding:5px 0;border-bottom:1px solid #0b122014;transition:color .2s,padding .3s var(--ease)}
+  .sk li:hover{color:var(--accent);padding-left:10px}
+  .sk li.ai{color:var(--accent)}
+  .skbar{margin:0 clamp(18px,4vw,56px) 28px}
+  .skbar .line{height:1px;background:#0b122033;position:relative}
+  .skbar .line i{position:absolute;left:0;top:-1px;height:3px;width:100%;background:var(--accent);transform-origin:left;transform:scaleX(0)}
+  .skbar .row{display:flex;justify-content:space-between;padding-top:14px;font-size:1rem;letter-spacing:2px;font-variant-numeric:tabular-nums}
+  .skbar .row a{text-transform:uppercase;letter-spacing:1px;font-size:1.1rem}
+  @media(max-width:800px){.skills{height:auto;padding-bottom:30px}.viewport{overflow-x:auto;padding:50px 0 20px}.sk{width:86vw;flex-direction:column;align-items:flex-start}.sk .head{position:relative;top:0;left:0}.skbar{display:none}}
+
+  /* ---------- EXPERIENCE (dark) ---------- */
+  .exp{background:var(--text);color:#fff;padding-block:clamp(80px,13vw,200px);position:relative;overflow:hidden}
+  .exp .mono{color:var(--accent-soft)}
+  .exp h2{font-family:var(--title);font-weight:900;font-size:clamp(3rem,10vw,9rem);letter-spacing:-.05em;line-height:.85;text-transform:lowercase;margin:16px 0 clamp(40px,7vw,90px)}
+  .exp h2 b{font-weight:200;color:var(--accent-soft)}
+  .job{display:grid;grid-template-columns:clamp(110px,18vw,300px) 1fr;gap:clamp(16px,3vw,50px);padding:clamp(22px,3vw,38px) 0;border-top:1px solid #ffffff30;position:relative;cursor:default}
+  .job:last-child{border-bottom:1px solid #ffffff30}
+  .job .y{font-family:var(--title);font-weight:200;font-size:clamp(2.6rem,8vw,7.6rem);line-height:.85;letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1px #ffffff77;transition:color .5s var(--ease),-webkit-text-stroke-color .5s}
+  .job:hover .y{color:var(--accent-soft);-webkit-text-stroke-color:var(--accent-soft)}
+  .job h3{font-family:var(--title);font-weight:700;font-size:clamp(1.3rem,3vw,2.6rem);letter-spacing:-.03em;line-height:1.05}
+  .job h3 span{font-weight:200;color:var(--accent-soft)}
+  .job p{color:#ffffffa0;max-width:40em;max-height:0;opacity:0;overflow:hidden;transition:max-height .6s var(--ease),opacity .5s,margin .5s;margin-top:0}
+  .job:hover p,.job.open p{max-height:12em;opacity:1;margin-top:14px}
+  @media(hover:none){.job p{max-height:none;opacity:1;margin-top:12px}}
+
+  /* ---------- FOOTER / CONTACT ---------- */
+  footer{background:var(--text);color:#fff;padding:clamp(60px,10vw,140px) 0 26px;border-top:1px solid #ffffff22;position:relative;overflow:hidden}
+  footer .big{font-family:var(--title);font-weight:200;font-size:clamp(3rem,11vw,10.5rem);letter-spacing:-.06em;line-height:.85;text-transform:lowercase}
+  footer .big b{font-weight:900;color:var(--accent-soft);display:block}
+  .cta-row{display:flex;justify-content:space-between;align-items:center;gap:40px;margin-top:clamp(36px,6vw,80px);flex-wrap:wrap}
+  .btn{--bx:0px;--by:0px;position:relative;display:inline-grid;place-items:center;width:clamp(150px,16vw,220px);aspect-ratio:1;border-radius:50%;background:var(--accent);color:#fff;font-family:var(--title);font-weight:700;font-size:1.15rem;text-transform:uppercase;letter-spacing:.04em;text-align:center;line-height:1.1;transform:translate(var(--bx),var(--by));transition:background .3s,transform .25s}
+  .btn:hover{background:var(--accent-soft);color:var(--text)}
+  .contact-list{display:grid;gap:14px;font-family:var(--title);font-weight:700;font-size:clamp(1.2rem,3vw,2.6rem);letter-spacing:-.02em}
+  .contact-list a{display:flex;gap:16px;align-items:baseline;border-bottom:1px solid #ffffff33;padding-bottom:10px;transition:color .3s,padding .4s var(--ease)}
+  .contact-list a:hover{color:var(--accent-soft);padding-left:12px}
+  .contact-list small{font-family:var(--mono);font-weight:400;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:#ffffff88;min-width:70px}
+  .foot-bot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:clamp(50px,8vw,110px);padding-top:22px;border-top:1px solid #ffffff22;color:#ffffff88}
+  .foot-bot .soc{display:flex;gap:22px}
+  .foot-bot a:hover{color:#fff}
+
+
+  /* ---------- IMAGE PLACEHOLDERS ---------- */
+  .ph{position:relative;margin:0;width:100%;overflow:hidden;border-radius:inherit;border:1.5px dashed var(--accent);background:repeating-linear-gradient(135deg,#eef3ff 0 16px,#dbe6ff 16px 32px)}
+  .ph>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:3;border-radius:inherit}
+  .ph.has{border:0}.ph.has .phi{display:none}
+  .phi{position:absolute;inset:0;z-index:2;padding:clamp(10px,1.4vw,20px);display:flex;flex-direction:column;gap:8px;color:#0b1f4d;overflow:auto;scrollbar-width:thin}
+  .badge{align-self:flex-start;font-family:var(--mono);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;background:var(--accent);color:#fff;padding:5px 10px;border-radius:99px}
+  .pt{font-family:var(--mono);font-size:clamp(.6rem,.85vw,.76rem);line-height:1.45;color:#0b1f4d}
+  .copy{align-self:flex-start;margin-top:auto;font-family:var(--mono);font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;background:var(--text);color:#fff;border:0;padding:7px 12px;border-radius:99px;cursor:pointer;transition:background .2s}
+  .copy:hover{background:var(--accent)}
+  .copy.ok{background:#1f8a4c}
+
+  .hero-banner{margin-top:clamp(30px,5vw,70px);border-radius:calc(var(--radius)*1.6);overflow:hidden;position:relative}
+  .hero-banner .ph{border-radius:0}
+  #banner{display:none}
+  .editorial-hero{aspect-ratio:21/9;position:relative;overflow:hidden;background:#f7f8fb;border:1px solid var(--border);border-radius:calc(var(--radius)*1.6)}
+  .editorial-hero:before{content:"";position:absolute;width:46%;aspect-ratio:1;right:9%;top:-28%;border-radius:50%;background:#dbe6ff}
+  .editorial-hero:after{content:"";position:absolute;inset:12% 4% 10% 4%;border:1px solid #0b122033;border-radius:50%;transform:rotate(-8deg)}
+  .editorial-hero .grid{position:absolute;inset:0;background-image:linear-gradient(#0b122010 1px,transparent 1px),linear-gradient(90deg,#0b122010 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(90deg,transparent,black 18%,black 82%,transparent)}
+  .editorial-hero .panel{position:absolute;left:8%;top:18%;width:34%;height:52%;border:1px solid #0b122055;background:#fff;box-shadow:12px 12px 0 #1f5eff;transform:rotate(-4deg);padding:clamp(14px,2vw,30px);z-index:2}
+  .editorial-hero .panel b{display:block;font-family:var(--title);font-size:clamp(1.5rem,4vw,4.5rem);line-height:.85;letter-spacing:-.06em;max-width:4em}
+  .editorial-hero .panel i{display:block;width:48%;height:8px;background:var(--accent);margin:8% 0 12%;box-shadow:0 22px 0 #7aa7ff,0 44px 0 #0b122033}
+  .editorial-hero .orbit{position:absolute;right:13%;bottom:10%;width:34%;height:46%;border:1px solid var(--text);border-radius:50%;transform:rotate(18deg);z-index:2}
+  .editorial-hero .orbit:before,.editorial-hero .orbit:after{content:"";position:absolute;border-radius:50%;background:var(--accent)}
+  .editorial-hero .orbit:before{width:18px;height:18px;left:10%;top:15%}.editorial-hero .orbit:after{width:11px;height:11px;right:12%;bottom:16%;background:var(--accent-soft)}
+  .editorial-hero .caption{position:absolute;right:7%;top:16%;font-family:var(--mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--grey);z-index:3}
+  @media(max-width:650px){.editorial-hero{aspect-ratio:4/3}.editorial-hero .panel{left:7%;width:52%}.editorial-hero .orbit{right:7%;width:48%}}
+  .statement-grid{display:grid;grid-template-columns:1.5fr .8fr;gap:clamp(30px,6vw,100px);align-items:center}
+  .statement-grid .ph{border-radius:calc(var(--radius)*1.6);transform:rotate(2.5deg)}
+  @media(max-width:900px){.statement-grid{grid-template-columns:1fr}}
+  .stage .ph{border-radius:0}
+  .sk .media .ph{border-radius:var(--radius)}
+  .job{grid-template-columns:clamp(90px,14vw,230px) 1fr clamp(200px,26vw,380px)!important;align-items:start}
+  .job .thumb{border-radius:var(--radius);overflow:hidden;aspect-ratio:4/3;position:relative}
+  .job p{max-height:none!important;opacity:1!important;margin-top:14px!important;color:#ffffffb0}
+  @media(max-width:900px){.job{grid-template-columns:1fr!important}}
+  .foot-top{display:grid;grid-template-columns:1fr clamp(200px,24vw,340px);gap:clamp(24px,5vw,80px);align-items:center}
+  .foot-top .ph{border-radius:calc(var(--radius)*1.6);transform:rotate(-3deg)}
+  @media(max-width:800px){.foot-top{grid-template-columns:1fr}}
+
+  /* ---------- CUSTOM SCROLLBAR ---------- */
+  html{scrollbar-width:none}
+  html::-webkit-scrollbar{display:none}
+  .sb{position:fixed;right:0;top:0;bottom:0;width:34px;z-index:120;cursor:grab;touch-action:none;opacity:0;transition:opacity .4s var(--ease)}
+  .sb.show,.sb:hover,.sb.drag{opacity:1}
+  .sb:active{cursor:grabbing}
+  .sb .rail{position:absolute;right:15px;top:18vh;bottom:18vh;width:2px;background:#1f5eff55;border-radius:2px;box-shadow:0 0 0 1px #ffffff55}
+  .sb .thumb{position:absolute;left:-6px;width:14px;height:56px;border-radius:99px;background:var(--accent);border:2px solid #fff;box-shadow:0 2px 10px #0004;top:0;transition:height .3s var(--ease),width .3s var(--ease),left .3s var(--ease)}
+  .sb:hover .thumb,.sb.drag .thumb{height:84px;width:18px;left:-8px}
+  .sb .num{position:absolute;right:30px;top:50%;margin-top:-12px;background:var(--text);color:#fff;padding:4px 9px;border-radius:99px;line-height:1.3;font-family:var(--mono);font-size:.7rem;letter-spacing:.12em;font-variant-numeric:tabular-nums;opacity:0;transform:translateX(8px);transition:.3s;white-space:nowrap}
+  .sb:hover .num,.sb.drag .num{opacity:1;transform:none}
+  @media(max-width:700px){.sb{display:none}html{scrollbar-width:thin}}
+
+  html.nojs .reveal{opacity:1!important;transform:none!important}
+</style>
+<script>document.documentElement.classList.add('nojs');try{if(sessionStorage.getItem('pd_seen'))document.documentElement.classList.add('seen')}catch(e){}</script>
+</head>
+<body class="loading">
+<script>if(document.documentElement.classList.contains("seen"))document.body.classList.remove("loading")</script>
+
+<div class="pre" id="pre">
+  <div class="top mono"><span>proparna das</span><span>portfolio — 2026</span></div>
+  <div>
+    <div class="count"><span id="pct">0</span><small>%</small></div>
+    <div class="bar"><i id="prebar"></i></div>
+  </div>
+  <div class="bot mono"><span>Never stop shipping</span><span>loading</span></div>
+</div>
+
+<div class="sb" id="sb" aria-hidden="true"><div class="rail" id="sbrail"><div class="thumb" id="sbthumb"><span class="num" id="sbnum">00%</span></div></div></div>
+<div class="cur" id="cur"><span id="curtxt">view</span></div>
+<div class="dots"></div><div class="dots-hot"></div>
+
+<header class="nav">
+  <a class="logo" href="#top">proparna<b>das</b></a>
+  <nav class="menu">
+    <a href="#top">Home</a><a href="#works">Works</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a class="hire" href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero wrap">
+    <div class="blob" id="blob"></div>
+    <h1>
+      <span class="word a" aria-label="proparna"><span class="split">proparna</span></span>
+      <span class="word b" aria-label="das"><span class="split">das</span></span>
+    </h1>
+    <div class="hero-foot">
+      <div>
+        <div class="tag"><i></i>Never stop shipping</div>
+        <p style="margin-top:14px">Full Stack Engineer &amp; CTO. 8+ years building production-grade systems across React, Next.js, Node.js, Laravel, Flutter and AWS — now integrating AI into everything.</p>
+      </div>
+      <div class="roll"><i></i>scroll</div>
+    </div>
+    <div class="hero-banner editorial-wrap"><div class="editorial-hero" aria-label="Abstract editorial illustration of software systems"><div class="grid"></div><div class="panel"><b>build<br>with<br>intent.</b><i></i></div><div class="orbit"></div><div class="caption">systems / interface / people</div></div></div>
+    <div class="hero-banner" id="banner"><figure class="ph" style="aspect-ratio:21/9">
+<img src="images/hero-banner.png" alt="Proparna Das hero illustration" onload="this.parentNode.classList.add('has')" onerror="this.remove()">
+<div class="phi"><span class="badge">IMG 01 · hero-banner.png · 21:9 · 2520×1080</span><p class="pt">Wide cinematic banner. Use my attached reference photo for the face (young Indian man, short dark hair, trimmed beard). He stands confidently with arms crossed in the center of a dark futuristic control room, glowing code windows and floating UI panels behind him, dramatic speed lines radiating from his head, subtle smile. Leave empty space at the left and right edges. Style: black-and-white manga ink illustration with bold linework and halftone dot shading, limited palette of deep purple #1f5eff, lilac #7aa7ff, near-black #0b1220 and white, high contrast, clean flat background, no text, no logos, no watermark.</p><button type="button" class="copy">copy prompt</button></div></figure></div>
+  </section>
+
+  <div class="marq"><div>
+    <span>react <em>/</em></span><span>next.js <em>/</em></span><span>laravel <em>/</em></span><span>node.js <em>/</em></span><span>flutter <em>/</em></span><span>aws <em>/</em></span><span>llm <em>/</em></span>
+    <span>react <em>/</em></span><span>next.js <em>/</em></span><span>laravel <em>/</em></span><span>node.js <em>/</em></span><span>flutter <em>/</em></span><span>aws <em>/</em></span><span>llm <em>/</em></span>
+  </div></div>
+
+  <!-- STATEMENT -->
+  <section class="statement wrap">
+    
+    <div class="statement-grid"><div>
+    <span class="mono">( what can i do for you? )</span>
+    <h2 id="statement">I design, architect and ship digital products — from first Laravel route to AI-powered platforms used in production.</h2>
+    <p class="small">Started in 2018 thinking HTML was enough. Today I lead engineering as CTO at Concepteur, and still google CSS flexbox. Proudly.</p>
+    </div>
+    <div id="aboutimg"><figure class="ph" style="aspect-ratio:4/5">
+<img src="images/about-portrait.png" alt="Portrait of Proparna Das" onload="this.parentNode.classList.add('has')" onerror="this.remove()">
+<div class="phi"><span class="badge">IMG 02 · about-portrait.png · 4:5 · 1600×2000</span><p class="pt">Half-body portrait. Use my attached reference photo for the face (young Indian man, short dark hair, trimmed beard). Plaid shirt, holding a laptop under one arm, friendly mischievous grin, a sticky note on the laptop reading nothing, small floating icons of React, Laravel and AWS clouds orbiting around him. Style: black-and-white manga ink illustration with bold linework and halftone dot shading, limited palette of deep purple #1f5eff, lilac #7aa7ff, near-black #0b1220 and white, high contrast, clean flat background, no text, no logos, no watermark.</p><button type="button" class="copy">copy prompt</button></div></figure></div></div>
+  </section>
+
+  <!-- WORKS -->
+  <section id="works" class="wrap">
+    <div class="works-head"><h2>selected<br><b>works</b></h2><span class="mono">( 04 builds )</span></div>
+    <div class="stack" id="stack">
+
+      <article class="work" style="--c1:#1f5eff;--c2:#7aa7ff;--s1:#0a1224;--s2:#1b3f9e">
+        <div class="info">
+          <div><div class="n">01 / AI TRAVEL</div></div>
+          <div>
+            <h3>nomad<b>quest</b></h3>
+            <p>An AI travel companion that generates personalized itineraries. Built solo with Next.js and OpenAI, deployed on AWS. Real-time flight data, hotel picks and multi-city planning — 100% Lighthouse performance.</p>
+            <div class="chips"><span>Next.js</span><span>OpenAI</span><span>AWS</span><span>Solo build</span></div>
+          </div>
+        </div>
+        <span class="go">↗</span>
+        <div class="stage"><figure class="ph" style="position:absolute;inset:0">
+<img src="images/project-nomadquest.png" alt="NomadQuest cover" onload="this.parentNode.classList.add('has')" onerror="this.remove()">
+<div class="phi"><span class="badge">IMG 03 · project-nomadquest.png · 5:4 · 1800×1440</span><p class="pt">Isometric illustration for an AI travel companion app called NomadQuest: a laptop and a phone showing a day-by-day itinerary, a paper airplane, map pins connected by a dotted route over a world map, a passport and a suitcase, tiny sparkle icons suggesting AI. Style: black-and-white manga ink illustration with bold linework and halftone dot shading, limited palette of deep purple #1f5eff, lilac #7aa7ff, near-black #0b1220 and white, high contrast, clean flat background, no text, no logos, no watermark.</p><button type="button" class="copy">copy prompt</button></div></figure></div>
+      </article>
+
+      <article class="work" style="--c1:#0b1220;--c2:#1b2640;--s1:#0d1f2d;--s2:#1c6a8a">
+        <div class="info">
+          <div><div class="n">02 / BRAINIUM</div></div>
+          <div>
+            <h3>aime<b>twindesk</b></h3>
+            <p>AI-integrated products built at Brainium with Ollama, OpenRouter and AWS — local and hosted models working side by side.</p>
+            <div class="chips"><span>Ollama</span><span>OpenRouter</span><span>AWS</span></div>
+          </div>
+        </div>
+        <span class="go">↗</span>
+        <div class="stage"><figure class="ph" style="position:absolute;inset:0">
+<img src="images/project-aime-twindesk.png" alt="AIME and Twindesk cover" onload="this.parentNode.classList.add('has')" onerror="this.remove()">
+<div class="phi"><span class="badge">IMG 04 · project-aime-twindesk.png · 5:4 · 1800×1440</span><p class="pt">Two mirrored chat interfaces facing each other like digital twins, linked by glowing neural-network lines, a small chip labelled with a local-LLM feel, floating message bubbles and data nodes. Futuristic, symmetrical composition. Style: black-and-white manga ink illustration with bold linework and halftone dot shading, limited palette of deep purple #1f5eff, lilac #7aa7ff, near-black #0b1220 and white, high contrast, clean flat background, no text, no logos, no watermark.</p><button type="button" class="copy">copy prompt</button></div></figure></div>
+      </article>
+
+      <article class="work" style="--c1:#ffffff;--ct:#0b1220;--c2:#d6e2ff;--s1:#0a1a3f;--s2:#1f5eff">
+        <div class="info">
+          <div><div class="n">03 / EDTECH</div></div>
+          <div>
+            <h3>ai<b>teaching</b></h3>
+            <p>An AI-powered teaching platform — shipped, and the students rejoiced.</p>
+            <div class="chips"><span>AI</span><span>Full stack</span></div>
+          </div>
+        </div>
+        <span class="go">↗</span>
+        <div class="stage"><figure class="ph" style="position:absolute;inset:0">
+<img src="images/project-ai-teaching.png" alt="AI teaching platform cover" onload="this.parentNode.classList.add('has')" onerror="this.remove()">
+<div class="phi"><span class="badge">IMG 05 · project-ai-teaching.png · 5:4 · 1800×1440</span><p class="pt">A friendly AI tutor character (rounded robot head) teaching at a digital whiteboard with diagrams and equations while three students at laptops raise their hands happily, lightbulbs and book icons floating around. Style: black-and-white manga ink illustration with bold linework and halftone dot shading, limited palette of deep purple #1f5eff, lilac #7aa7ff, near-black #0b1220 and white, high contrast, clean flat background, no text, no logos, no watermark.</p><button type="button" class="copy">copy prompt</button></div></figure></div>
+      </article>
+
+      <article class="work" style="--c1:#7aa7ff;--ct:#0b1220;--c2:#1f5eff;--s1:#06141f;--s2:#0e5a54">
+        <div class="info">
+          <div><div class="n">04 / WEBGL</div></div>
+          <div>
+            <h3>3d<b>viewer</b></h3>
+            <p>Real-time 3D product visualization for e-commerce, built with Three.js and WebGL. Clients were stunned. The developer was still debugging.</p>
+            <div class="chips"><span>Three.js</span><span>WebGL</span><span>E-commerce</span></div>
+          </div>
+        </div>
+        <span class="go">↗</span>
+        <div class="stage"><figure class="ph" style="position:absolute;inset:0">
+<img src="images/project-3d-viewer.png" alt="3D viewer cover" onload="this.parentNode.classList.add('has')" onerror="this.remove()">
+<div class="phi"><span class="badge">IMG 06 · project-3d-viewer.png · 5:4 · 1800×1440</span><p class="pt">A sneaker (or product) floating in the center shown half as a solid object and half as a glowing wireframe mesh, circular orbit arrows around it indicating 360-degree rotation, a cursor hand dragging it, soft studio spotlight. Style: black-and-white manga ink illustration with bold linework and halftone dot shading, limited palette of deep purple #1f5eff, lilac #7aa7ff, near-black #0b1220 and white, high contrast, clean flat background, no text, no logos, no watermark.</p><button type="button" class="copy">copy prompt</button></div></figure></div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- QUESTIONS -->
+  <section class="qs wrap">
+    <span class="mono">( how i start )</span>
+    <h2>every project begins with <b>a different question.</b></h2>
+    <div>
+      <div class="q"><span class="mono">01</span><h3>Will it survive Monday morning traffic?</h3><span class="ar">↗</span></div>
+      <div class="q"><span class="mono">02</span><h3>Where can AI quietly remove the boring work?</h3><span class="ar">↗</span></div>
+      <div class="q"><span class="mono">03</span><h3>Can one codebase serve web and mobile?</h3><span class="ar">↗</span></div>
+      <div class="q"><span class="mono">04</span><h3>What are we still leaving unexplored?</h3><span class="ar">↗</span></div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section class="skills" id="skills">
+    <div class="skills-title"><h2>my <b>skills</b></h2></div>
+    <div class="viewport">
+      <div class="track" id="track">
+        <div class="sk"><div class="head"><span class="mono">[ 01 ]</span><h3>frontend</h3></div>
+          <div class="media"><figure class="ph" style="position:absolute;inset:0">
+<img src="images/skill-frontend.png" alt="Frontend skills" onload="this.parentNode.classList.add('has')" onerror="this.remove()">
+<div class="phi"><span class="badge">IMG 07 · skill-frontend.png · 4:5 · 1600×2000</span><p class="pt">Abstract still life for frontend development: a browser window with UI components breaking apart into floating blocks, buttons, cards and an atom-like React symbol, a cursor arrow, a CSS flexbox grid hovering in space. Style: black-and-white manga ink illustration with bold linework and halftone dot shading, limited palette of deep purple #1f5eff, lilac #7aa7ff, near-black #0b1220 and white, high contrast, clean flat background, no text, no logos, no watermark.</p><button type="button" class="copy">copy prompt</button></div></figure></div>
+          <ul><li><img class="li-ic" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" alt="" loading="lazy" onerror="this.remove()">react / next.js</li><li><img class="li-ic" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/angularjs/angularjs-original.svg" alt="" loading="lazy" onerror="this.remove()">angular 14–21</li><li><img class="li-ic" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vuejs/vuejs-original.svg" alt="" loading="lazy" onerror="this.remove()">vue.js</li><li><img class="li-ic" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/flutter/flutter-original.svg" alt="" loading="lazy" onerror="this.remove()">flutter</li><li><img class="li-ic" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" alt="" loading="lazy" onerror="this.remove()">react native</li></ul></div>
+        <div class="sk"><div class="head"><span class="mono">[ 02 ]</span><h3>backend</h3></div>
+          <div class="media"><figure class="ph" style="position:absolute;inset:0">
+<img src="images/skill-backend.png" alt="Backend skills" onload="this.parentNode.classList.add('has')" onerror="this.remove()">
+<div class="phi"><span class="badge">IMG 08 · skill-backend.png · 4:5 · 1600×2000</span><p class="pt">Abstract still life for backend development: stacked server racks, database cylinders, API arrows flowing between them, a terminal window with code lines, gears and a shield for security. Style: black-and-white manga ink illustration with bold linework and halftone dot shading, limited palette of deep purple #1f5eff, lilac #7aa7ff, near-black #0b1220 and white, high contrast, clean flat background, no text, no logos, no watermark.</p><button type="button" class="copy">copy prompt</button></div></figure></div>
+          <ul><li><img class="li-ic" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/laravel/laravel-original.svg" alt="" loading="lazy" onerror="this.remove()">laravel / php</li><li><img class="li-ic" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" alt="" loading="lazy" onerror="this.remove()">node.js / nestjs</li><li><img class="li-ic" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/symfony/symfony-original.svg" alt="" loading="lazy" onerror="this.remove()">symfony</li><li><span class="li-ic li-glyph">&gt;_</span>strapi</li><li><span class="li-ic li-glyph">&gt;_</span>rest &amp; realtime apis</li></ul></div>
+        <div class="sk"><div class="head"><span class="mono">[ 03 ]</span><h3>cloud &amp; data</h3></div>
+          <div class="media"><figure class="ph" style="position:absolute;inset:0">
+<img src="images/skill-cloud.png" alt="Cloud and data skills" onload="this.parentNode.classList.add('has')" onerror="this.remove()">
+<div class="phi"><span class="badge">IMG 09 · skill-cloud.png · 4:5 · 1600×2000</span><p class="pt">Abstract still life for cloud and data: big clouds holding stacked shipping-container cubes (Docker feel), database drums beneath, upload and download arrows, tiny server icons, a fire-base-like flame icon. Style: black-and-white manga ink illustration with bold linework and halftone dot shading, limited palette of deep purple #1f5eff, lilac #7aa7ff, near-black #0b1220 and white, high contrast, clean flat background, no text, no logos, no watermark.</p><button type="button" class="copy">copy prompt</button></div></figure></div>
+          <ul><li><img class="li-ic" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/amazonwebservices/amazonwebservices-plain-wordmark.svg" alt="" loading="lazy" onerror="this.remove()">aws / gcp / azure</li><li><img class="li-ic" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg" alt="" loading="lazy" onerror="this.remove()">docker</li><li><img class="li-ic" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg" alt="" loading="lazy" onerror="this.remove()">mysql / postgresql</li><li><img class="li-ic" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg" alt="" loading="lazy" onerror="this.remove()">mongodb</li><li><img class="li-ic" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/firebase/firebase-original.svg" alt="" loading="lazy" onerror="this.remove()">firebase</li></ul></div>
+        <div class="sk"><div class="head"><span class="mono">[ 04 ]</span><h3>ai</h3></div>
+          <div class="media"><figure class="ph" style="position:absolute;inset:0">
+<img src="images/skill-ai.png" alt="AI skills" onload="this.parentNode.classList.add('has')" onerror="this.remove()">
+<div class="phi"><span class="badge">IMG 10 · skill-ai.png · 4:5 · 1600×2000</span><p class="pt">A glowing brain built from circuit lines and nodes, chat bubbles emerging from it, a document being scanned by a laser line (OCR), a small robot-llama silhouette suggesting local models. Style: black-and-white manga ink illustration with bold linework and halftone dot shading, limited palette of deep purple #1f5eff, lilac #7aa7ff, near-black #0b1220 and white, high contrast, clean flat background, no text, no logos, no watermark.</p><button type="button" class="copy">copy prompt</button></div></figure></div>
+          <ul><li class="ai"><span class="li-ic li-glyph">&gt;_</span>ollama</li><li class="ai"><span class="li-ic li-glyph">&gt;_</span>openrouter</li><li class="ai"><span class="li-ic li-glyph">&gt;_</span>llm integration</li><li class="ai"><span class="li-ic li-glyph">&gt;_</span>ocr</li></ul></div>
+      </div>
+    </div>
+    <div class="skbar"><div class="line"><i id="skfill"></i></div>
+      <div class="row"><span id="skcount">[ 1 / 4 ]</span><a href="#experience">experience ↓</a></div></div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section class="exp" id="experience">
+    <div class="wrap">
+      <span class="mono">( the archive )</span>
+      <h2>eight years,<br><b>four chapters</b></h2>
+      <div>
+        <div class="job"><div class="y">2018</div><div><h3>Full Stack Developer <span>/ Concepteur Technologies</span></h3>
+          <p>Started a career building production web applications with Laravel, React, PHP and WordPress. Delivered real client projects from day one.</p></div><div class="thumb"><figure class="ph" style="position:absolute;inset:0">
+<img src="images/exp-2018.png" alt="2018 first job" onload="this.parentNode.classList.add('has')" onerror="this.remove()">
+<div class="phi"><span class="badge">IMG 11 · exp-2018.png · 4:3 · 1600×1200</span><p class="pt">A young developer at a messy desk on his first day, laptop showing a browser with hundreds of tiny tabs, coffee cup, sticky notes, comically overwhelmed but excited expression. Use my attached reference photo for the face (young Indian man, short dark hair, trimmed beard). Style: black-and-white manga ink illustration with bold linework and halftone dot shading, limited palette of deep purple #1f5eff, lilac #7aa7ff, near-black #0b1220 and white, high contrast, clean flat background, no text, no logos, no watermark.</p><button type="button" class="copy">copy prompt</button></div></figure></div></div>
+        <div class="job"><div class="y">2023</div><div><h3>Senior Full Stack <span>/ Concepteur Technologies</span></h3>
+          <p>Led development of 10+ production systems including Thinkerslane, Filmmyrush, CoachHire4u and Wrubens. Architected solutions across React, Next.js, Laravel and Node.js.</p></div><div class="thumb"><figure class="ph" style="position:absolute;inset:0">
+<img src="images/exp-2023-senior.png" alt="Senior full stack" onload="this.parentNode.classList.add('has')" onerror="this.remove()">
+<div class="phi"><span class="badge">IMG 12 · exp-2023-senior.png · 4:3 · 1600×1200</span><p class="pt">A developer leading a whiteboard architecture session in front of a small team, boxes and arrows diagram on the board, laptops open, confident pointing gesture. Use my attached reference photo for the face (young Indian man, short dark hair, trimmed beard). Style: black-and-white manga ink illustration with bold linework and halftone dot shading, limited palette of deep purple #1f5eff, lilac #7aa7ff, near-black #0b1220 and white, high contrast, clean flat background, no text, no logos, no watermark.</p><button type="button" class="copy">copy prompt</button></div></figure></div></div>
+        <div class="job"><div class="y">2023</div><div><h3>React Native Developer <span>/ Retailbox Sweden AB</span></h3>
+          <p>Remote role for a Swedish retail tech company. Built cross-platform mobile applications using React Native.</p></div><div class="thumb"><figure class="ph" style="position:absolute;inset:0">
+<img src="images/exp-2023-retailbox.png" alt="Remote mobile developer" onload="this.parentNode.classList.add('has')" onerror="this.remove()">
+<div class="phi"><span class="badge">IMG 13 · exp-2023-retailbox.png · 4:3 · 1600×1200</span><p class="pt">A remote worker at a home desk building a mobile app, large phone showing a shopping cart and product cards, a map pin on a Nordic coastline in the background, cozy lamp. Use my attached reference photo for the face (young Indian man, short dark hair, trimmed beard). Style: black-and-white manga ink illustration with bold linework and halftone dot shading, limited palette of deep purple #1f5eff, lilac #7aa7ff, near-black #0b1220 and white, high contrast, clean flat background, no text, no logos, no watermark.</p><button type="button" class="copy">copy prompt</button></div></figure></div></div>
+        <div class="job"><div class="y">2025</div><div><h3>CTO &amp; Freelancer <span>/ Concepteur + Brainium</span></h3>
+          <p>Promoted to CTO at Concepteur. Freelancing at Brainium in parallel — built NomadQuest, AIME, Twindesk and ToyoSupport with AI integration using Ollama, OpenRouter and AWS.</p></div><div class="thumb"><figure class="ph" style="position:absolute;inset:0">
+<img src="images/exp-2025-cto.png" alt="CTO" onload="this.parentNode.classList.add('has')" onerror="this.remove()">
+<div class="phi"><span class="badge">IMG 14 · exp-2025-cto.png · 4:3 · 1600×1200</span><p class="pt">A developer standing on a rooftop at sunrise looking over a city skyline made of glowing code and server towers, holding a coffee mug like a trophy, cape-like jacket blowing in the wind. Use my attached reference photo for the face (young Indian man, short dark hair, trimmed beard). Style: black-and-white manga ink illustration with bold linework and halftone dot shading, limited palette of deep purple #1f5eff, lilac #7aa7ff, near-black #0b1220 and white, high contrast, clean flat background, no text, no logos, no watermark.</p><button type="button" class="copy">copy prompt</button></div></figure></div></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="foot-top"><div class="big">let's work<b>together.</b></div><div><figure class="ph" style="aspect-ratio:1">
+<img src="images/contact.png" alt="Say hello" onload="this.parentNode.classList.add('has')" onerror="this.remove()">
+<div class="phi"><span class="badge">IMG 15 · contact.png · 1:1 · 1600×1600</span><p class="pt">A friendly waving character inviting contact: Use my attached reference photo for the face (young Indian man, short dark hair, trimmed beard). He waves with one hand, a giant envelope and a speech bubble with three dots floating beside him, warm welcoming expression. Style: black-and-white manga ink illustration with bold linework and halftone dot shading, limited palette of deep purple #1f5eff, lilac #7aa7ff, near-black #0b1220 and white, high contrast, clean flat background, no text, no logos, no watermark.</p><button type="button" class="copy">copy prompt</button></div></figure></div></div>
+    <div class="cta-row">
+      <a class="btn" id="magnet" href="mailto:proparna.das@concepteurit.com">say<br>hello</a>
+      <div class="contact-list">
+        <a href="mailto:proparna.das@concepteurit.com"><small>email</small>proparna.das@concepteurit.com</a>
+        <a href="tel:+917365884957"><small>india</small>+91 7365884957</a>
+      </div>
+    </div>
+    <div class="foot-bot mono">
+      <span>© <span id="yr"></span> proparna das</span>
+      <span class="soc"><a href="https://github.com/proparnadas" target="_blank" rel="noopener">GitHub</a><a href="https://linkedin.com/in/proparnadas" target="_blank" rel="noopener">LinkedIn</a></span>
+      <span>never stop shipping</span>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+(function(){
+  const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+  $('#yr').textContent=new Date().getFullYear();
+
+  /* ---------- cursor + dot spotlight (work without GSAP) ---------- */
+  const cur=$('#cur'), curtxt=$('#curtxt'), blob=$('#blob');
+  let mx=innerWidth/2,my=innerHeight/2,cx=mx,cy=my,bx=mx,by=my;
+  addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;
+    document.documentElement.style.setProperty('--mx',mx+'px');document.documentElement.style.setProperty('--my',my+'px');});
+  (function loop(){
+    cx+=(mx-cx)*.22; cy+=(my-cy)*.22; bx+=(mx-bx)*.05; by+=(my-by)*.05;
+    cur.style.transform=`translate(${cx}px,${cy}px)`;
+    const r=blob.parentElement.getBoundingClientRect();
+    blob.style.transform=`translate(${bx-r.left}px,${by-r.top}px)`;
+    requestAnimationFrame(loop);
+  })();
+  $$('[data-cur]').forEach(el=>{
+    el.addEventListener('pointerenter',()=>{curtxt.textContent=el.dataset.cur;cur.classList.add('big')});
+    el.addEventListener('pointerleave',()=>cur.classList.remove('big'));
+  });
+  $$('a:not([data-cur]),.q,.job').forEach(el=>{
+    el.addEventListener('pointerenter',()=>cur.classList.add('sm'));
+    el.addEventListener('pointerleave',()=>cur.classList.remove('sm'));
+  });
+
+
+  /* ---------- copy prompt buttons (work even if GSAP is offline) ---------- */
+  document.addEventListener('click',e=>{
+    const b=e.target.closest('.copy'); if(!b) return;
+    const box=b.closest('.phi'), txt=box.querySelector('.pt').textContent;
+    const done=()=>{b.textContent='copied ✓';b.classList.add('ok');setTimeout(()=>{b.textContent='copy prompt';b.classList.remove('ok')},1600)};
+    if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(txt).then(done,fallback)}else fallback();
+    function fallback(){const t=document.createElement('textarea');t.value=txt;document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(_){ }t.remove();done()}
+  });
+
+  /* ---------- custom scrollbar (draggable, works without GSAP) ---------- */
+  const sb=$('#sb'), rail=$('#sbrail'), thumb=$('#sbthumb'), num=$('#sbnum');
+  const maxScroll=()=>document.documentElement.scrollHeight-innerHeight;
+  function sbUpdate(){
+    const p=maxScroll()>0?scrollY/maxScroll():0, r=rail.clientHeight-thumb.clientHeight;
+    thumb.style.transform=`translateY(${p*r}px)`;
+    num.textContent=String(Math.round(p*100)).padStart(2,'0')+'%';
+  }
+  let sbT; addEventListener('scroll',()=>{sbUpdate();sb.classList.add('show');clearTimeout(sbT);sbT=setTimeout(()=>sb.classList.remove('show'),900)},{passive:true});
+  addEventListener('resize',sbUpdate); sbUpdate();
+  function sbDrag(e){
+    const b=rail.getBoundingClientRect(), p=Math.min(1,Math.max(0,(e.clientY-b.top)/b.height));
+    scrollTo({top:p*maxScroll(),behavior:'instant'});
+  }
+  sb.addEventListener('pointerdown',e=>{sb.classList.add('drag');sb.setPointerCapture(e.pointerId);sbDrag(e)});
+  sb.addEventListener('pointermove',e=>{if(sb.classList.contains('drag'))sbDrag(e)});
+  sb.addEventListener('pointerup',()=>sb.classList.remove('drag'));
+
+  /* ---------- fallback if CDN is unreachable ---------- */
+  if(!window.gsap || !window.ScrollTrigger){
+    document.body.classList.remove('loading'); $('#pre').style.display='none'; return;
+  }
+  document.documentElement.classList.remove('nojs');
+  gsap.registerPlugin(ScrollTrigger);
+
+  /* ---------- smooth scroll ---------- */
+  let lenis=null;
+  if(window.Lenis){
+    lenis=new Lenis({lerp:.09});
+    lenis.on('scroll',ScrollTrigger.update);
+    gsap.ticker.add(t=>lenis.raf(t*1000)); gsap.ticker.lagSmoothing(0);
+    $$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
+      const t=document.querySelector(a.getAttribute('href')); if(!t) return;
+      e.preventDefault(); lenis.scrollTo(t,{offset:0,duration:1.6});
+    }));
+  }
+
+  /* ---------- split hero text ---------- */
+  $$('.split').forEach(el=>{
+    el.innerHTML=[...el.textContent].map(c=>`<span class="ch">${c}</span>`).join('');
+  });
+  gsap.set('.ch',{yPercent:115,display:'inline-block'});
+
+  /* ---------- preloader (full version once per session, quick intro after) ---------- */
+  const seen=document.documentElement.classList.contains('seen');
+  try{sessionStorage.setItem('pd_seen','1')}catch(e){}
+  const intro=gsap.timeline();
+  if(seen){
+    $('#pre').style.display='none';
+    intro
+      .to('.ch',{yPercent:0,duration:.9,ease:'expo.out',stagger:.035})
+      .from('.hero-foot > *',{y:24,opacity:0,duration:.7,ease:'power3.out',stagger:.08},'-=.6')
+      .from('header.nav',{y:-30,opacity:0,duration:.6,ease:'power3.out'},'-=.7');
+  }else{
+    const pct=$('#pct'), bar=$('#prebar'), o={v:0};
+    lenis&&lenis.stop();
+    intro
+      .to(o,{v:100,duration:1.5,ease:'power2.inOut',onUpdate(){pct.textContent=Math.round(o.v);bar.style.transform=`scaleX(${o.v/100})`}})
+      .to('#pre',{yPercent:-100,duration:.9,ease:'expo.inOut',onComplete(){document.body.classList.remove('loading');lenis&&lenis.start();$('#pre').style.display='none'}},'+=.1')
+      .to('.ch',{yPercent:0,duration:1.1,ease:'expo.out',stagger:.045},'-=.45')
+      .from('.hero-foot > *',{y:30,opacity:0,duration:.9,ease:'power3.out',stagger:.12},'-=.7')
+      .from('header.nav',{y:-40,opacity:0,duration:.8,ease:'power3.out'},'-=.8');
+  }
+
+  /* hero parallax on scroll */
+  gsap.to('.word.a',{xPercent:-8,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+  gsap.to('.word.b',{xPercent:10,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+
+
+
+  /* hero banner + about image */
+  gsap.from('#banner',{clipPath:'inset(18% 12% 18% 12% round 24px)',duration:1.6,ease:'expo.out',delay:0,scrollTrigger:{trigger:'#banner',start:'top 90%'}});
+  gsap.from('#banner .ph',{scale:1.25,ease:'none',scrollTrigger:{trigger:'#banner',start:'top bottom',end:'bottom top',scrub:true}});
+  gsap.from('#aboutimg',{yPercent:12,rotate:-3,opacity:0,duration:1.2,ease:'expo.out',scrollTrigger:{trigger:'.statement',start:'top 70%'}});
+
+  /* ---------- statement word-by-word ---------- */
+  const st=$('#statement');
+  st.innerHTML=st.textContent.trim().split(/\s+/).map(w=>`<span class="w">${w}</span>`).join(' ');
+  gsap.to('#statement .w',{opacity:1,stagger:.12,ease:'none',scrollTrigger:{trigger:'#statement',start:'top 82%',end:'bottom 45%',scrub:true}});
+
+  /* ---------- works: stacking cards ---------- */
+  const cards=$$('.work');
+  if(innerWidth>900){
+    cards.forEach((c,i)=>{
+      if(i===cards.length-1) return;
+      gsap.to(c,{scale:.9,opacity:.55,ease:'none',scrollTrigger:{trigger:cards[i+1],start:'top 85%',end:'top 11%',scrub:true}});
+    });
+  }
+  cards.forEach(c=>{
+    gsap.from(c.querySelector('.stage .ph'),{scale:1.3,ease:'none',scrollTrigger:{trigger:c,start:'top bottom',end:'top 20%',scrub:true}});
+  });
+
+  /* questions reveal */
+  gsap.from('.q',{opacity:0,y:40,stagger:.12,duration:.9,ease:'power3.out',scrollTrigger:{trigger:'.qs',start:'top 60%'}});
+  gsap.from('.qs h2',{opacity:0,y:50,duration:1,ease:'power3.out',scrollTrigger:{trigger:'.qs',start:'top 75%'}});
+
+  /* ---------- skills: pinned horizontal scroll ---------- */
+  const track=$('#track'), fill=$('#skfill'), count=$('#skcount');
+  if(innerWidth>800){
+    const dist=()=>track.scrollWidth-innerWidth;
+    gsap.to(track,{x:()=>-dist(),ease:'none',scrollTrigger:{
+      trigger:'#skills',pin:true,scrub:.6,start:'top top',end:()=>'+='+dist(),invalidateOnRefresh:true,
+      onUpdate:s=>{
+        fill.style.transform=`scaleX(${s.progress})`;
+        count.textContent=`[ ${Math.min(4,Math.floor(s.progress*4)+1)} / 4 ]`;
+      }}});
+    $$('.sk .media').forEach(m=>{
+      gsap.from(m,{clipPath:'inset(100% 0 0 0 round 16px)',duration:1,ease:'expo.out',scrollTrigger:{trigger:'#skills',start:'top 60%'}});
+    });
+  }
+
+  /* ---------- experience ---------- */
+  gsap.from('.job',{opacity:0,y:60,stagger:.15,duration:1,ease:'power3.out',scrollTrigger:{trigger:'.exp',start:'top 55%'}});
+  $$('.job').forEach(j=>j.addEventListener('click',()=>j.classList.toggle('open')));
+
+  /* ---------- footer ---------- */
+  gsap.from('footer .big',{yPercent:30,opacity:0,duration:1.1,ease:'expo.out',scrollTrigger:{trigger:'footer',start:'top 75%'}});
+
+  /* magnetic button */
+  const mg=$('#magnet');
+  mg.addEventListener('pointermove',e=>{
+    const r=mg.getBoundingClientRect();
+    mg.style.setProperty('--bx',((e.clientX-r.left-r.width/2)*.35)+'px');
+    mg.style.setProperty('--by',((e.clientY-r.top-r.height/2)*.35)+'px');
+  });
+  mg.addEventListener('pointerleave',()=>{mg.style.setProperty('--bx','0px');mg.style.setProperty('--by','0px')});
+
+  addEventListener('load',()=>ScrollTrigger.refresh());
+})();
+</script>
+</body>
+</html>
