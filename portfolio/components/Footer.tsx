@@ -1,7 +1,7 @@
 "use client";
 
 import { Playfair_Display, Special_Elite } from "next/font/google";
-import { Github, Linkedin, Twitter, Youtube, Mail } from "lucide-react";
+import { Github, Linkedin, Twitter, Mail, Phone } from "lucide-react";
 
 const playfair = Playfair_Display({
   subsets: ["latin"],
@@ -28,7 +28,6 @@ export default function Footer() {
       url: "https://twitter.com/iamproparnadas",
       icon: Twitter,
     },
-    { name: "YouTube", url: "https://youtube.com/@proparnadas", icon: Youtube },
   ];
 
   return (
@@ -55,11 +54,20 @@ export default function Footer() {
           </h2>
           <div className="mt-4 inline-block bg-black text-white px-6 py-2 border-[3px] border-black shadow-[4px_4px_0px_rgba(0,0,0,0.2)] hover:bg-white hover:text-black hover:shadow-[4px_4px_0px_black] transition-all">
             <a
-              href="mailto:hello@proparna.dev"
+              href="mailto:proparna.das@concepteurit.com"
               className={`text-lg md:text-xl font-bold uppercase tracking-widest flex items-center gap-2 ${specialElite.className}`}
             >
               <Mail size={20} />
-              hello@proparna.dev
+              proparna.das@concepteurit.com
+            </a>
+          </div>
+          <div className="mt-3">
+            <a
+              href="tel:+917365884957"
+              className={`text-base md:text-lg font-bold text-black tracking-widest flex items-center justify-center gap-2 ${specialElite.className}`}
+            >
+              <Phone size={18} />
+              India +91 7365884957
             </a>
           </div>
         </div>

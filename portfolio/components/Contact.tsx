@@ -46,7 +46,7 @@ export default function Contact() {
           {/* CTA Buttons — positioned below the "LET'S CONNECT!" text in the image */}
           <div className="absolute bottom-[22%] left-[6%] sm:bottom-[24%] sm:left-[7%] md:bottom-[24%] md:left-[8%] flex flex-row gap-2 sm:gap-3 md:gap-4 z-10">
             <a
-              href="mailto:hello@proparna.dev"
+              href="mailto:proparna.das@concepteurit.com"
               className={`bg-black text-white font-black uppercase 
               text-[10px] sm:text-xs md:text-sm lg:text-base 
               tracking-[0.1em] md:tracking-[0.14em] 
@@ -58,7 +58,7 @@ export default function Contact() {
               SEND MESSAGE
             </a>
             <a
-              href="mailto:hello@proparna.dev"
+              href="mailto:proparna.das@concepteurit.com"
               className={`bg-black text-white font-black uppercase 
               text-[10px] sm:text-xs md:text-sm lg:text-base 
               tracking-[0.1em] md:tracking-[0.14em] 

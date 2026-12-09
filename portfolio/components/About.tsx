@@ -1,6 +1,5 @@
 import { playfair, specialElite } from "@/lib/fonts";
 import Image from "next/image";
-import Link from "next/link";
 
 const panels = [
   {
@@ -51,56 +50,6 @@ export default function About() {
                 "linear-gradient(to right, transparent 0%, black 100%)",
             }}
           ></div>
-
-          {/* Boom Popup CTA */}
-          <Link
-            href="/about-me"
-            className="relative z-20 ml-2 md:ml-4 flex-shrink-0 w-[140px] h-[140px] md:w-[180px] md:h-[180px] hover:scale-110 transition-transform overflow-visible"
-          >
-            <svg
-              viewBox="0 0 220 220"
-              className="absolute inset-0 w-full h-full"
-              style={{ filter: "drop-shadow(3px 3px 0px black)" }}
-            >
-              <polygon
-                points="
-                  110,10
-                  130,45
-                  170,25
-                  155,60
-                  205,60
-                  170,90
-                  210,110
-                  165,110
-                  185,155
-                  140,135
-                  110,200
-                  80,135
-                  35,155
-                  55,110
-                  10,110
-                  50,90
-                  15,60
-                  65,60
-                  50,25
-                  90,45
-                "
-                fill="white"
-                stroke="black"
-                strokeWidth="5"
-                strokeLinejoin="miter"
-              />
-            </svg>
-
-            <span
-              className={`absolute inset-0 flex items-center justify-center px-5 text-xs sm:text-sm md:text-base font-black uppercase leading-tight text-center text-black ${playfair.className}`}
-              style={{ transform: "rotate(-6deg)" }}
-            >
-              KNOW
-              <br />
-              ME
-            </span>
-          </Link>
         </div>
 
         {/* Comic Panels Grid */}
